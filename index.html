@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="A responsive library management app with book search powered by the Open Library API.">
+  <title>PageTurn — Library Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="PageTurn home"><span class="brand-icon">P</span><span>page<span class="brand-accent">turn</span></span></a>
+    <nav aria-label="Main navigation">
+      <a class="nav-link active" href="#discover">Discover</a>
+      <a class="nav-link" href="#my-library">My library <span class="nav-count" id="navCount">0</span></a>
+    </nav>
+    <a class="top-cta" href="#discover">Find a book <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR PERSONAL READING SPACE</p>
+        <h1>Every book has<br>a <em>place here.</em></h1>
+        <p class="hero-description">Discover your next favourite read, explore books from around the world, and keep your personal collection organised in one place.</p>
+        <a class="hero-button" href="#discover">Explore the collection <span>→</span></a>
+        <div class="hero-stats"><div><strong>Millions</strong><span>of books to discover</span></div><i></i><div><strong>Your shelf</strong><span>your reading journey</span></div></div>
+      </div>
+      <div class="hero-visual" aria-label="Illustration of a stack of books">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="book-stack">
+          <div class="book book-back"><span>THE ART OF IDEAS</span></div>
+          <div class="book book-middle"><span>WANDER & WONDER</span></div>
+          <div class="book book-front"><b>THE<br>BOOK<br>OF DAYS</b><small>A collection of stories</small></div>
+        </div>
+        <div class="floating-note"><span>✦</span><div><b>Read. Collect. Repeat.</b><small>Your library, your rules.</small></div></div>
+      </div>
+    </section>
+
+    <section class="discover section-wrap" id="discover">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE WORLD OF BOOKS</p><h2>Find your next read</h2><p class="section-subtitle">Search by title, author, or topic to discover books.</p></div>
+        <span class="api-pill"><span></span> Open Library API</span>
+      </div>
+
+      <form class="search-panel" id="searchForm" novalidate>
+        <label class="search-label" for="searchInput">What would you like to read?</label>
+        <div class="search-controls">
+          <div class="search-input-wrap"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" maxlength="100" placeholder="Try “Harry Potter”, “Jane Austen”..." autocomplete="off"><button type="button" class="clear-search" id="clearSearch" aria-label="Clear search" hidden>×</button></div>
+          <button class="search-button" type="submit" id="searchButton">Search books <span>→</span></button>
+        </div>
+        <div class="search-hint"><span>✧</span> Try a book title, author name, or subject.</div>
+      </form>
+
+      <div class="status-line" id="statusLine" role="status" aria-live="polite">Start with a search, or explore a popular topic below.</div>
+      <div class="results-toolbar"><h3 id="resultsTitle">Popular searches</h3><div class="result-actions"><label for="sortSelect" class="sr-only">Sort results</label><select id="sortSelect"><option value="relevance">Relevance</option><option value="title">Title A–Z</option><option value="year">Newest first</option></select></div></div>
+      <div class="chips" id="topicChips">
+        <button type="button" class="topic-chip" data-query="science fiction">Science fiction</button>
+        <button type="button" class="topic-chip" data-query="mystery novels">Mystery</button>
+        <button type="button" class="topic-chip" data-query="romance">Romance</button>
+        <button type="button" class="topic-chip" data-query="history">History</button>
+        <button type="button" class="topic-chip" data-query="fantasy">Fantasy</button>
+      </div>
+      <div class="book-grid" id="resultsGrid" aria-live="polite"></div>
+      <div class="empty-state" id="emptyState" hidden><div class="empty-icon">⌕</div><h3>No books found</h3><p>Try another title, author, or topic. A small change in your search can make a big difference.</p></div>
+      <div class="error-state" id="errorState" hidden><div class="empty-icon">!</div><h3>We couldn't load the books</h3><p id="errorText">Please check your connection and try again.</p><button class="outline-button" id="retryButton" type="button">Try again</button></div>
+      <div class="loading-state" id="loadingState" hidden><span class="spinner"></span><p>Finding books for you...</p></div>
+      <button class="load-more" id="loadMore" type="button" hidden>Load more books <span>↓</span></button>
+    </section>
+
+    <section class="my-library section-wrap" id="my-library">
+      <div class="section-heading">
+        <div><p class="eyebrow">YOUR PERSONAL COLLECTION</p><h2>My library <span class="shelf-count" id="shelfCount">0</span></h2><p class="section-subtitle">Books you save will appear here on this device.</p></div>
+        <button class="clear-library" id="clearLibrary" type="button" hidden>Clear library</button>
+      </div>
+      <div class="library-tabs" role="group" aria-label="Filter saved books">
+        <button class="library-tab active" type="button" data-filter="all">All books</button>
+        <button class="library-tab" type="button" data-filter="reading">Currently reading</button>
+        <button class="library-tab" type="button" data-filter="finished">Finished</button>
+      </div>
+      <div class="book-grid library-grid" id="libraryGrid"></div>
+      <div class="library-empty" id="libraryEmpty"><div class="shelf-illustration">▤</div><h3>Your shelf is waiting</h3><p>Search for a book and select “Add to library” to start building your collection.</p><a href="#discover">Discover books <span>→</span></a></div>
+    </section>
+  </main>
+
+  <footer class="footer"><a class="brand" href="#"><span class="brand-icon">P</span><span>page<span class="brand-accent">turn</span></span></a><p>A little more reading, a little more wonder.</p><small>Book information provided by Open Library. Built as an educational project.</small></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
